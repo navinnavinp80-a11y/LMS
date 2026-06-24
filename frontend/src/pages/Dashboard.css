@@ -1,0 +1,209 @@
+/* ----------------------------------------------
+   Dashboard – Full Screen, White & Blue Theme
+---------------------------------------------- */
+
+.dashboard-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;          /* stack content vertically */
+    background-color: #f0f7ff;       /* soft blue page background */
+    padding: 0;                      /* no side padding */
+}
+
+.dashboard-container {
+    flex: 1;                         /* take full available height */
+    width: 100%;                     /* full width */
+    max-width: none;                 /* remove max-width restriction */
+    background: #ffffff;
+    border-radius: 0;                /* no rounded corners */
+    padding: 2rem 2.5rem;            /* comfortable internal spacing */
+    box-shadow: none;                /* remove shadow (optional) */
+    transition: none;
+}
+
+/* ---------- Header ---------- */
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1.5px solid #eef2f6;
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.75rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.dashboard-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.dashboard-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: #e8f0fe;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: #2563eb;
+}
+
+.dashboard-title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 600;
+    color: #0b2b4a;
+}
+
+.dashboard-user {
+    text-align: right;
+}
+
+.dashboard-greeting {
+    display: block;
+    font-size: 16px;
+    font-weight: 500;
+    color: #0b2b4a;
+}
+
+.dashboard-role {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 500;
+    color: #ffffff;
+    background: #2563eb;
+    padding: 0.2rem 0.8rem;
+    border-radius: 60px;
+    margin-top: 2px;
+    letter-spacing: 0.02em;
+}
+
+/* ---------- Role section ---------- */
+.dashboard-role-section {
+    background: #fafcff;
+    border: 1px solid #eef2f6;
+    border-radius: 14px;
+    padding: 1.8rem 1.5rem;
+    margin-bottom: 1.5rem;
+    transition: border-color 0.2s;
+}
+
+.dashboard-role-section:hover {
+    border-color: #b8cee8;
+}
+
+.role-title {
+    margin: 0 0 0.3rem 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: #0b2b4a;
+}
+
+.role-description {
+    margin: 0 0 1.5rem 0;
+    font-size: 14px;
+    color: #64748b;
+    line-height: 1.5;
+}
+
+/* ---------- Buttons ---------- */
+.dashboard-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.dashboard-btn {
+    padding: 0.6rem 1.5rem;
+    height: 40px;
+    border: none;
+    border-radius: 60px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+}
+
+.dashboard-btn.primary {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.20);
+}
+
+.dashboard-btn.primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.30);
+    background: linear-gradient(135deg, #1d4ed8, #1a40b0);
+}
+
+.dashboard-btn.primary:active {
+    transform: scale(0.97);
+}
+
+.dashboard-btn.secondary {
+    background: #eef2f6;
+    color: #0b2b4a;
+}
+
+.dashboard-btn.secondary:hover {
+    background: #e2e8f0;
+    transform: translateY(-2px);
+}
+
+.dashboard-btn.secondary:active {
+    transform: scale(0.97);
+}
+
+/* ---------- Footer ---------- */
+.dashboard-footer {
+    margin-top: 1rem;
+    text-align: center;
+}
+
+.dashboard-logout {
+    font-size: 13px;
+    color: #64748b;
+    text-decoration: none;
+    border-bottom: 1.5px solid transparent;
+    transition: border-color 0.2s, color 0.2s;
+}
+
+.dashboard-logout:hover {
+    color: #2563eb;
+    border-bottom-color: #2563eb;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 480px) {
+    .dashboard-container {
+        padding: 1.5rem 1.2rem;
+    }
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    .dashboard-user {
+        text-align: left;
+        width: 100%;
+    }
+    .dashboard-title {
+        font-size: 20px;
+    }
+    .dashboard-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+    .dashboard-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
