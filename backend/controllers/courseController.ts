@@ -7,6 +7,11 @@ export const createCourse = async (
   res: Response
 ) => {
   try {
+    if (req.user.role !== "admin") {
+      return res.status(403).json({
+        message: "Only admin can create courses",
+      });
+    }
     const { title, description, thumbnail, price, category } = req.body;
 
     const course = await Course.create({
@@ -14,7 +19,7 @@ export const createCourse = async (
       description,
       thumbnail,
       price,
-      category,
+      // category,
       instructor: req.user._id,
     });
 
@@ -31,10 +36,16 @@ export const getCourses = async (
   res: Response
 ) => {
   try {
-    const courses = await Course.find().populate(
-      "instructor",
-      "name email"
-    );
+    let query: any = {};
+
+    // Filter courses for logged-in instructor
+    if (req.user && req.user.role === "instructor") {
+      query.instructor = req.user._id;
+    }
+
+    const courses = await Course.find(query)
+      .populate("students")
+      .populate("instructor", "name email");
 
     res.status(200).json(courses);
   } catch (error: any) {

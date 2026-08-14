@@ -1,0 +1,180 @@
+/* ----------------------------------------------
+   View Trainers – Full Screen, White & Blue Theme
+   (matches View Courses / Dashboard)
+---------------------------------------------- */
+
+.trainer-wrapper {
+  min-height: 100vh;
+  background-color: #f0f7ff;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.trainer-container {
+  flex: 1;
+  width: 100%;
+  max-width: none;
+  background: #ffffff;
+  border-radius: 0;
+  padding: 2.5rem 3rem;
+  box-shadow: none;
+  transition: none;
+}
+
+/* ---------- Header ---------- */
+.trainer-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 2px solid #f0f4fa;
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.trainer-icon {
+  width: 48px;
+  height: 48px;
+  background: #e8f0fe;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #2563eb;
+}
+
+.trainer-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: #0b2b4a;
+  letter-spacing: -0.02em;
+}
+
+.trainer-subtitle {
+  margin: 0;
+  font-size: 15px;
+  color: #64748b;
+}
+
+/* ---------- Table ---------- */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.trainer-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.trainer-table thead {
+  background: #f8fafc;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.trainer-table th {
+  text-align: left;
+  padding: 0.8rem 1rem;
+  font-weight: 600;
+  color: #475569;
+  letter-spacing: 0.02em;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+.trainer-table td {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid #eef2f6;
+  color: #0b2b4a;
+}
+
+.trainer-table tbody tr {
+  transition: background-color 0.15s;
+}
+
+.trainer-table tbody tr:hover {
+  background-color: #fafcff;
+}
+
+.trainer-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Role tag */
+.role-tag {
+  display: inline-block;
+  padding: 0.2rem 0.8rem;
+  border-radius: 60px;
+  font-size: 13px;
+  font-weight: 500;
+  background: #e8f0fe;
+  color: #2563eb;
+  text-transform: capitalize;
+}
+
+/* Action buttons */
+.action-cell {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.action-btn {
+  padding: 0.3rem 1.2rem;
+  border: none;
+  border-radius: 60px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.action-btn.edit {
+  background: #e8f0fe;
+  color: #2563eb;
+}
+
+.action-btn.edit:hover {
+  background: #dbeafe;
+  transform: translateY(-2px);
+}
+
+.action-btn.delete {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.action-btn.delete:hover {
+  background: #fecaca;
+  transform: translateY(-2px);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+  .trainer-container {
+    padding: 1.8rem 1.2rem;
+  }
+  .trainer-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  .trainer-title {
+    font-size: 22px;
+  }
+  .trainer-table th,
+  .trainer-table td {
+    padding: 0.6rem 0.8rem;
+    font-size: 14px;
+  }
+  .action-cell {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .action-btn {
+    width: 100%;
+    text-align: center;
+  }
+}

@@ -9,6 +9,6 @@ import { protect } from "../middlewares/authMiddleware";
 const router = express.Router();
 
 router.post("/", protect, createCourse);
-router.get("/", getCourses);
+router.get("/", protect, getCourses);
 
 export default router;

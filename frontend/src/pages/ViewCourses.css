@@ -1,0 +1,299 @@
+/* ----------------------------------------------
+   View Courses – Full Screen, White & Blue Theme
+---------------------------------------------- */
+
+.view-wrapper {
+  min-height: 100vh;
+  background-color: #f0f7ff;
+  padding: 0;                       /* remove side padding */
+  display: flex;
+  flex-direction: column;
+}
+
+.view-container {
+  flex: 1;
+  width: 100%;                      /* full width */
+  max-width: none;                  /* remove max-width */
+  background: #ffffff;
+  border-radius: 0;                 /* no rounded corners */
+  padding: 2.5rem 3rem;             /* internal padding for content */
+  box-shadow: none;                 /* remove shadow */
+  transition: none;
+}
+
+/* ---------- Header ---------- */
+.view-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 2px solid #f0f4fa;
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.view-icon {
+  width: 48px;
+  height: 48px;
+  background: #e8f0fe;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #2563eb;
+}
+
+.view-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: #0b2b4a;
+  letter-spacing: -0.02em;
+}
+
+.view-subtitle {
+  margin: 0;
+  font-size: 15px;
+  color: #64748b;
+}
+
+/* ---------- Table ---------- */
+.table-wrapper {
+  overflow-x: auto;
+  margin-bottom: 1rem;
+}
+
+.course-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.course-table thead {
+  background: #f8fafc;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.course-table th {
+  text-align: left;
+  padding: 0.8rem 1rem;
+  font-weight: 600;
+  color: #475569;
+  letter-spacing: 0.02em;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+.course-table td {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid #eef2f6;
+  color: #0b2b4a;
+}
+
+.course-table tbody tr {
+  transition: background-color 0.15s;
+}
+
+.course-table tbody tr:hover {
+  background-color: #fafcff;
+}
+
+.course-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Instructor tags */
+.instructor-tag {
+  display: inline-block;
+  padding: 0.2rem 0.8rem;
+  border-radius: 60px;
+  font-size: 13px;
+  font-weight: 500;
+  background: #e8f0fe;
+  color: #2563eb;
+}
+
+.instructor-tag.unassigned {
+  background: #f1f3f5;
+  color: #94a3b8;
+}
+
+/* Action button */
+.action-btn {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #fff;
+  border: none;
+  padding: 0.4rem 1.2rem;
+  border-radius: 60px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.15);
+}
+
+.action-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.25);
+}
+
+.action-btn:active {
+  transform: scale(0.96);
+}
+
+/* ---------- Modal ---------- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+  /* backdrop-filter: blur(4px); */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1.5rem;
+  animation: fadeIn 0.25s ease;
+}
+
+.modal-content {
+  background: #ffffff;
+  max-width: 440px;
+  width: 100%;
+  border-radius: 28px;
+  padding: 2.5rem 2rem;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.15);
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #0b2b4a;
+  margin: 0 0 0.2rem 0;
+}
+
+.modal-sub {
+  font-size: 15px;
+  color: #64748b;
+  margin: 0 0 1.8rem 0;
+}
+
+.modal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 2rem;
+}
+
+.field-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+  letter-spacing: 0.04em;
+}
+
+.modal-select {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  font-size: 15px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fafcff;
+  color: #0b2b4a;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  font-family: inherit;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1.2rem;
+}
+
+.modal-select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.08);
+}
+
+.modal-select option {
+  background: #ffffff;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.modal-btn {
+  flex: 1;
+  padding: 0.7rem 1.2rem;
+  border: none;
+  border-radius: 60px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.modal-btn.primary {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.20);
+}
+
+.modal-btn.primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(37, 99, 235, 0.30);
+}
+
+.modal-btn.primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.modal-btn.secondary {
+  background: #eef2f6;
+  color: #0b2b4a;
+}
+
+.modal-btn.secondary:hover {
+  background: #e2e8f0;
+  transform: translateY(-2px);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+  .view-container {
+    padding: 1.8rem 1.2rem;
+  }
+  .view-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  .view-title {
+    font-size: 22px;
+  }
+  .course-table th,
+  .course-table td {
+    padding: 0.6rem 0.8rem;
+    font-size: 14px;
+  }
+  .modal-content {
+    padding: 2rem 1.5rem;
+  }
+  .modal-actions {
+    flex-direction: column;
+  }
+}

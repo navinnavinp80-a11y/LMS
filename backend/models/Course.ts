@@ -5,8 +5,9 @@ export interface ICourse extends Document {
   description: string;
   thumbnail: string;
   price: number;
-  category: string;
-  instructor: mongoose.Types.ObjectId;
+  instructor?: mongoose.Types.ObjectId | null;
+  students: mongoose.Types.ObjectId[]; // 👈 Added this to match the schema
+  createdBy?: mongoose.Types.ObjectId;
 }
 
 const courseSchema = new Schema<ICourse>(
@@ -31,15 +32,22 @@ const courseSchema = new Schema<ICourse>(
       default: 0,
     },
 
-    category: {
-      type: String,
-      required: true,
-    },
-
     instructor: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
-      required: true,
+      default: null,
+    },
+    
+    students: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User",
+      },
+    ],
+
+    createdBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
     },
   },
   {
